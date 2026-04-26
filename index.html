@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIGC 创作者平台 — 供需直连</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06060f;
+      --surface: #0f0f1a;
+      --card: #13131f;
+      --border: rgba(255,255,255,0.07);
+      --purple: #7c5cfc;
+      --purple-light: #a78bfa;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --text: #e2e2f0;
+      --muted: #6b6b8a;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(6,6,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--purple-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse, rgba(124,92,252,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid rgba(124,92,252,0.4);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--purple-light);
+      margin-bottom: 28px;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    h1 .gradient {
+      background: linear-gradient(135deg, var(--purple-light) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 52px;
+    }
+
+    /* ── CTA BUTTONS ── */
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .25s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple) 0%, #5b21b6 100%);
+      color: #fff;
+      box-shadow: 0 0 40px rgba(124,92,252,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px rgba(124,92,252,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--card);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .section {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--purple-light);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      margin-bottom: 60px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color .25s, transform .25s;
+    }
+    .step-card:hover {
+      border-color: rgba(124,92,252,0.3);
+      transform: translateY(-4px);
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(124,92,252,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700;
+      color: var(--purple-light);
+      margin-bottom: 20px;
+    }
+    .step-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .step-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── TAGS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; justify-content: center; }
+    .tag {
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--card);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media(max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      transition: border-color .25s;
+    }
+    .form-card:hover { border-color: rgba(124,92,252,0.25); }
+
+    .form-card-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .form-card h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .form-card .desc { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(124,92,252,0.5);
+      box-shadow: 0 0 0 3px rgba(124,92,252,0.1);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    select option { background: var(--surface); }
+
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .checkbox-item {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer; font-size: 13px; color: var(--muted);
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 16px; height: 16px; padding: 0;
+      accent-color: var(--purple);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--purple) 0%, #5b21b6 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s, transform .2s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { opacity: .9; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .success-msg .icon { font-size: 48px; margin-bottom: 16px; }
+    .success-msg h3 { font-size: 20px; margin-bottom: 8px; }
+    .success-msg p { color: var(--muted); font-size: 14px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ── MOBILE NAV ── */
+    @media(max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">✦ AIGC 创作者平台</div>
+  <div class="nav-links">
+    <a href="#how">平台介绍</a>
+    <a href="#creator-form">创作者入驻</a>
+    <a href="#client-form">发布需求</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span></span> 正在招募早期创作者</div>
+  <h1>AIGC 创作力<br /><span class="gradient">供需直连平台</span></h1>
+  <p class="hero-sub">连接顶尖 AI 创作者与真实商业需求<br />图片 · 视频 · 音乐 · 文案，一站找到</p>
+  <div class="cta-group">
+    <a href="#creator-form" class="btn btn-primary">✦ 我是创作者，免费入驻</a>
+    <a href="#client-form" class="btn btn-outline">我有需求，找创作者 →</a>
+  </div>
+  <div class="tags">
+    <span class="tag">Midjourney</span>
+    <span class="tag">Stable Diffusion</span>
+    <span class="tag">可灵 AI</span>
+    <span class="tag">Suno</span>
+    <span class="tag">Sora</span>
+    <span class="tag">即梦</span>
+    <span class="tag">ComfyUI</span>
+    <span class="tag">ChatGPT</span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-label">平台介绍</div>
+  <div class="section-title">三步完成对接</div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h3>创作者免费入驻</h3>
+      <p>填写你的擅长方向、代表作品与报价区间，平台审核后展示在创作者名录中。</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h3>需求方发布需求</h3>
+      <p>描述你需要的内容类型、风格参考、预算与交付时间，我们为你匹配合适的创作者。</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h3>直接沟通合作</h3>
+      <p>平台撮合后双方直接联系，高效确认细节，按约定完成交付。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMS -->
+<section class="form-section">
+  <div class="form-grid">
+
+    <!-- 创作者表单 -->
+    <div class="form-card" id="creator-form">
+      <div class="form-card-icon">🎨</div>
+      <h2>创作者入驻</h2>
+      <p class="desc">免费入驻，平台为你对接真实商业需求</p>
+
+      <form id="form-creator" action="https://formspree.io/f/YOUR_CREATOR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label>你的名称 / 昵称 *</label>
+          <input type="text" name="name" placeholder="如：AI绘师小明" required />
+        </div>
+        <div class="form-group">
+          <label>擅长方向（可多选）*</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI图片"> AI 图片</label>
+            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI视频"> AI 视频</label>
+            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI音乐"> AI 音乐</label>
+            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI文案"> AI 文案</label>
+            <label class="checkbox-item"><input type="checkbox" name="direction" value="综合创作"> 综合创作</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>常用工具 *</label>
+          <input type="text" name="tools" placeholder="如：Midjourney、ComfyUI、可灵" required />
+        </div>
+        <div class="form-group">
+          <label>报价区间</label>
+          <select name="price">
+            <option value="">请选择</option>
+            <option>500 元以下 / 件</option>
+            <option>500 - 1000 元 / 件</option>
+            <option>1000 - 3000 元 / 件</option>
+            <option>3000 元以上 / 件</option>
+            <option>按项目面议</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>作品集链接</label>
+          <input type="url" name="portfolio" placeholder="小红书 / 即刻 / Behance 链接均可" />
+        </div>
+        <div class="form-group">
+          <label>联系方式（微信 / 邮箱）*</label>
+          <input type="text" name="contact" placeholder="微信号或邮箱" required />
+        </div>
+        <div class="form-group">
+          <label>补充介绍</label>
+          <textarea name="intro" placeholder="简单介绍你的风格或擅长的细分领域"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">提交入驻申请 →</button>
+      </form>
+
+      <div class="success-msg" id="success-creator">
+        <div class="icon">🎉</div>
+        <h3>申请已收到！</h3>
+        <p>我们会在 1-2 个工作日内审核并联系你</p>
+      </div>
+    </div>
+
+    <!-- 需求方表单 -->
+    <div class="form-card" id="client-form">
+      <div class="form-card-icon">💼</div>
+      <h2>发布需求</h2>
+      <p class="desc">告诉我们你需要什么，我们为你匹配最合适的创作者</p>
+
+      <form id="form-client" action="https://formspree.io/f/YOUR_CLIENT_FORM_ID" method="POST">
+        <div class="form-group">
+          <label>你的称呼 *</label>
+          <input type="text" name="name" placeholder="姓名或公司名" required />
+        </div>
+        <div class="form-group">
+          <label>需求类型 *</label>
+          <select name="type" required>
+            <option value="">请选择</option>
+            <option>AI 商业配图（电商/广告/社媒）</option>
+            <option>AI 宣传视频</option>
+            <option>AI 音乐 / 音效</option>
+            <option>AI 文案 / 脚本</option>
+            <option>综合 AIGC 项目</option>
+            <option>其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>需求描述 *</label>
+          <textarea name="description" placeholder="尽量描述清楚：内容主题、风格参考、数量、用途等" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>预算范围</label>
+          <select name="budget">
+            <option value="">请选择</option>
+            <option>500 元以下</option>
+            <option>500 - 2000 元</option>
+            <option>2000 - 5000 元</option>
+            <option>5000 - 20000 元</option>
+            <option>20000 元以上</option>
+            <option>待定，可先沟通</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>期望交付时间</label>
+          <input type="text" name="deadline" placeholder="如：3天内、2周内、不急" />
+        </div>
+        <div class="form-group">
+          <label>参考案例（可选）</label>
+          <input type="text" name="reference" placeholder="粘贴图片链接或描述风格参考" />
+        </div>
+        <div class="form-group">
+          <label>联系方式（微信 / 邮箱）*</label>
+          <input type="text" name="contact" placeholder="微信号或邮箱" required />
+        </div>
+        <button type="submit" class="submit-btn">提交需求 →</button>
+      </form>
+
+      <div class="success-msg" id="success-client">
+        <div class="icon">✅</div>
+        <h3>需求已收到！</h3>
+        <p>我们会在 24 小时内为你匹配合适的创作者并联系你</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 AIGC 创作者平台 · 让 AI 创作力流动起来</p>
+</footer>
+
+<script>
+  // 表单提交处理
+  async function handleSubmit(formId, successId) {
+    const form = document.getElementById(formId);
+    const success = document.getElementById(successId);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = '提交中...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          success.style.display = 'block';
+        } else {
+          btn.textContent = '提交失败，请重试';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = '网络错误，请重试';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  handleSubmit('form-creator', 'success-creator');
+  handleSubmit('form-client', 'success-client');
+</script>
+
+</body>
+</html>
