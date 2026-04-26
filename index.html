@@ -392,57 +392,13 @@
       <div class="form-card-icon">🎨</div>
       <h2>创作者入驻</h2>
       <p class="desc">免费入驻，平台为你对接真实商业需求</p>
-
-      <form id="form-creator" action="https://formspree.io/f/YOUR_CREATOR_FORM_ID" method="POST">
-        <div class="form-group">
-          <label>你的名称 / 昵称 *</label>
-          <input type="text" name="name" placeholder="如：AI绘师小明" required />
-        </div>
-        <div class="form-group">
-          <label>擅长方向（可多选）*</label>
-          <div class="checkbox-group">
-            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI图片"> AI 图片</label>
-            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI视频"> AI 视频</label>
-            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI音乐"> AI 音乐</label>
-            <label class="checkbox-item"><input type="checkbox" name="direction" value="AI文案"> AI 文案</label>
-            <label class="checkbox-item"><input type="checkbox" name="direction" value="综合创作"> 综合创作</label>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>常用工具 *</label>
-          <input type="text" name="tools" placeholder="如：Midjourney、ComfyUI、可灵" required />
-        </div>
-        <div class="form-group">
-          <label>报价区间</label>
-          <select name="price">
-            <option value="">请选择</option>
-            <option>500 元以下 / 件</option>
-            <option>500 - 1000 元 / 件</option>
-            <option>1000 - 3000 元 / 件</option>
-            <option>3000 元以上 / 件</option>
-            <option>按项目面议</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>作品集链接</label>
-          <input type="url" name="portfolio" placeholder="小红书 / 即刻 / Behance 链接均可" />
-        </div>
-        <div class="form-group">
-          <label>联系方式（微信 / 邮箱）*</label>
-          <input type="text" name="contact" placeholder="微信号或邮箱" required />
-        </div>
-        <div class="form-group">
-          <label>补充介绍</label>
-          <textarea name="intro" placeholder="简单介绍你的风格或擅长的细分领域"></textarea>
-        </div>
-        <button type="submit" class="submit-btn">提交入驻申请 →</button>
-      </form>
-
-      <div class="success-msg" id="success-creator">
-        <div class="icon">🎉</div>
-        <h3>申请已收到！</h3>
-        <p>我们会在 1-2 个工作日内审核并联系你</p>
-      </div>
+      <ul style="color:var(--muted);font-size:14px;line-height:2;margin-bottom:32px;list-style:none;padding:0;">
+        <li>✦ 填写技能方向与作品集</li>
+        <li>✦ 平台审核后收录展示</li>
+        <li>✦ 直接对接真实商业需求</li>
+        <li>✦ 全程免费，无需抽佣</li>
+      </ul>
+      <a href="https://my.feishu.cn/share/base/form/shrcnO6BHYsKwTYoyl3nRT904bb" target="_blank" class="submit-btn" style="display:block;text-align:center;text-decoration:none;padding:16px;">立即申请入驻 →</a>
     </div>
 
     <!-- 需求方表单 -->
@@ -450,60 +406,13 @@
       <div class="form-card-icon">💼</div>
       <h2>发布需求</h2>
       <p class="desc">告诉我们你需要什么，我们为你匹配最合适的创作者</p>
-
-      <form id="form-client" action="https://formspree.io/f/YOUR_CLIENT_FORM_ID" method="POST">
-        <div class="form-group">
-          <label>你的称呼 *</label>
-          <input type="text" name="name" placeholder="姓名或公司名" required />
-        </div>
-        <div class="form-group">
-          <label>需求类型 *</label>
-          <select name="type" required>
-            <option value="">请选择</option>
-            <option>AI 商业配图（电商/广告/社媒）</option>
-            <option>AI 宣传视频</option>
-            <option>AI 音乐 / 音效</option>
-            <option>AI 文案 / 脚本</option>
-            <option>综合 AIGC 项目</option>
-            <option>其他</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>需求描述 *</label>
-          <textarea name="description" placeholder="尽量描述清楚：内容主题、风格参考、数量、用途等" required></textarea>
-        </div>
-        <div class="form-group">
-          <label>预算范围</label>
-          <select name="budget">
-            <option value="">请选择</option>
-            <option>500 元以下</option>
-            <option>500 - 2000 元</option>
-            <option>2000 - 5000 元</option>
-            <option>5000 - 20000 元</option>
-            <option>20000 元以上</option>
-            <option>待定，可先沟通</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>期望交付时间</label>
-          <input type="text" name="deadline" placeholder="如：3天内、2周内、不急" />
-        </div>
-        <div class="form-group">
-          <label>参考案例（可选）</label>
-          <input type="text" name="reference" placeholder="粘贴图片链接或描述风格参考" />
-        </div>
-        <div class="form-group">
-          <label>联系方式（微信 / 邮箱）*</label>
-          <input type="text" name="contact" placeholder="微信号或邮箱" required />
-        </div>
-        <button type="submit" class="submit-btn">提交需求 →</button>
-      </form>
-
-      <div class="success-msg" id="success-client">
-        <div class="icon">✅</div>
-        <h3>需求已收到！</h3>
-        <p>我们会在 24 小时内为你匹配合适的创作者并联系你</p>
-      </div>
+      <ul style="color:var(--muted);font-size:14px;line-height:2;margin-bottom:32px;list-style:none;padding:0;">
+        <li>✦ 描述需求类型与预算</li>
+        <li>✦ 平台 24 小时内为你匹配</li>
+        <li>✦ 直接与创作者沟通细节</li>
+        <li>✦ 免费发布，无任何隐藏费用</li>
+      </ul>
+      <a href="https://my.feishu.cn/share/base/form/shrcn8nLZ931YoeJtw6olQLABBe" target="_blank" class="submit-btn" style="display:block;text-align:center;text-decoration:none;padding:16px;">立即发布需求 →</a>
     </div>
 
   </div>
@@ -514,41 +423,6 @@
   <p>© 2025 AIGC 创作者平台 · 让 AI 创作力流动起来</p>
 </footer>
 
-<script>
-  // 表单提交处理
-  async function handleSubmit(formId, successId) {
-    const form = document.getElementById(formId);
-    const success = document.getElementById(successId);
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('.submit-btn');
-      btn.textContent = '提交中...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          form.style.display = 'none';
-          success.style.display = 'block';
-        } else {
-          btn.textContent = '提交失败，请重试';
-          btn.disabled = false;
-        }
-      } catch {
-        btn.textContent = '网络错误，请重试';
-        btn.disabled = false;
-      }
-    });
-  }
-
-  handleSubmit('form-creator', 'success-creator');
-  handleSubmit('form-client', 'success-client');
-</script>
 
 </body>
 </html>
